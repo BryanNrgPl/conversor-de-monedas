@@ -6,6 +6,11 @@ public class Main{
     public static void main(String[] args){
         Gson gson = new Gson();
 
+        ConversionMenu menu = new ConversionMenu();
+
+        menu.start();
+
+
 
 
     }
