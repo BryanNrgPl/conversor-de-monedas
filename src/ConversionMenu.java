@@ -1,3 +1,8 @@
+import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.util.Scanner;
 
 public class ConversionMenu{
@@ -9,22 +14,47 @@ public class ConversionMenu{
     public void start(){
         System.out.println("Bienvenido al Conversor de monedas!");
 
+        HttpClient cliente = HttpClient.newHttpClient();
+
+
+
         while(running){
 
             opciones();
 
             String input = scanner.nextLine().trim().toUpperCase();
 
+
+
             if (input.equals("1")){
                 running = false;
             } else if (input.equals("2")) {
                 codigoMonedas();
+            }else {
+                URI url = URI.create("https://v6.exchangerate-api.com/v6/9dd153198bf8838194a58ec0/latest/" + input);
+                HttpRequest request = HttpRequest.newBuilder()
+                        .uri(url)
+                        .GET()
+                        .build();
+
+                try {
+                    HttpResponse<String> response = cliente.send(request, HttpResponse.BodyHandlers.ofString());
+                    System.out.println(response);
+                } catch (Exception e) {
+                    System.out.println("Ha ocurrido un error: " + e.getMessage());
+                }
+
             }
 
 
         }
         System.out.println("El programa finalizó");
 
+    }
+
+    public void opciones(){
+        System.out.println("Escribe 1 para salir");
+        System.out.println("Escribe 2 para mostrar códigos de monedas");
     }
 
     public void codigoMonedas(){
@@ -199,8 +229,5 @@ public class ConversionMenu{
         System.out.println(monedas);
     }
 
-    public void opciones(){
-        System.out.println("Escribe 1 para salir");
-        System.out.println("Escribe 2 para mostrar códigos de monedas");
-    }
+
 }
