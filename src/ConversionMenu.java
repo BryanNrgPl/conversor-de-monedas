@@ -1,8 +1,4 @@
-import java.io.IOException;
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
+
 import java.util.Scanner;
 
 public class ConversionMenu{
@@ -11,11 +7,10 @@ public class ConversionMenu{
 
     boolean running = true;
 
+    Request request = new Request();
+
     public void start(){
         System.out.println("Bienvenido al Conversor de monedas!");
-
-        HttpClient cliente = HttpClient.newHttpClient();
-
 
 
         while(running){
@@ -35,13 +30,14 @@ public class ConversionMenu{
                     String monedaDestino = scanner.nextLine();
 
                     // Verificar que el monto sea valido
+                    double monto = 0;
                     boolean isValid = false;
 
                     while (!isValid){
                         System.out.println("Monto: ");
 
                         try{
-                            double monto = Double.parseDouble(scanner.nextLine());
+                            monto = Double.parseDouble(scanner.nextLine());
                             isValid = true;
                         }catch (NumberFormatException e){
                             System.out.println("Escribe un número valido");
@@ -49,21 +45,18 @@ public class ConversionMenu{
 
                     }
 
+                    //Solicitar tasa de cambios
+                    ExchangeRates tasaOrigen = request.solicitar(monedaOrigen);
+
+                    Double tasaDestino = tasaOrigen.conversion_rates.get(monedaDestino);
+                    Double result = monto * tasaDestino;
+                    System.out.println(result);
+
 
                 }
                 default -> {
-                    URI url = URI.create("https://v6.exchangerate-api.com/v6/9dd153198bf8838194a58ec0/latest/" + input);
-                    HttpRequest request = HttpRequest.newBuilder()
-                            .uri(url)
-                            .GET()
-                            .build();
-
-                    try {
-                        HttpResponse<String> response = cliente.send(request, HttpResponse.BodyHandlers.ofString());
-                        System.out.println(response);
-                    } catch (Exception e) {
-                        System.out.println("Ha ocurrido un error: " + e.getMessage());
-                    }
+                    System.out.println("Input invalido");
+                    System.out.println("Intenta otra vez");
                 }
             }
 
