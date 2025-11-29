@@ -24,26 +24,47 @@ public class ConversionMenu{
 
             String input = scanner.nextLine().trim().toUpperCase();
 
+            switch (input) {
+                case "1" -> running = false;
+                case "2" -> codigoMonedas();
+                case "0" -> {
+                    System.out.println("Origen: ");
+                    String monedaOrigen = scanner.nextLine();
+
+                    System.out.println("Destino: ");
+                    String monedaDestino = scanner.nextLine();
+
+                    // Verificar que el monto sea valido
+                    boolean isValid = false;
+
+                    while (!isValid){
+                        System.out.println("Monto: ");
+
+                        try{
+                            double monto = Double.parseDouble(scanner.nextLine());
+                            isValid = true;
+                        }catch (NumberFormatException e){
+                            System.out.println("Escribe un número valido");
+                        }
+
+                    }
 
 
-            if (input.equals("1")){
-                running = false;
-            } else if (input.equals("2")) {
-                codigoMonedas();
-            }else {
-                URI url = URI.create("https://v6.exchangerate-api.com/v6/9dd153198bf8838194a58ec0/latest/" + input);
-                HttpRequest request = HttpRequest.newBuilder()
-                        .uri(url)
-                        .GET()
-                        .build();
-
-                try {
-                    HttpResponse<String> response = cliente.send(request, HttpResponse.BodyHandlers.ofString());
-                    System.out.println(response);
-                } catch (Exception e) {
-                    System.out.println("Ha ocurrido un error: " + e.getMessage());
                 }
+                default -> {
+                    URI url = URI.create("https://v6.exchangerate-api.com/v6/9dd153198bf8838194a58ec0/latest/" + input);
+                    HttpRequest request = HttpRequest.newBuilder()
+                            .uri(url)
+                            .GET()
+                            .build();
 
+                    try {
+                        HttpResponse<String> response = cliente.send(request, HttpResponse.BodyHandlers.ofString());
+                        System.out.println(response);
+                    } catch (Exception e) {
+                        System.out.println("Ha ocurrido un error: " + e.getMessage());
+                    }
+                }
             }
 
 
@@ -53,8 +74,9 @@ public class ConversionMenu{
     }
 
     public void opciones(){
-        System.out.println("Escribe 1 para salir");
-        System.out.println("Escribe 2 para mostrar códigos de monedas");
+        System.out.println("0) Conversion");
+        System.out.println("1) Salir");
+        System.out.println("2) Códigos de monedas");
     }
 
     public void codigoMonedas(){
