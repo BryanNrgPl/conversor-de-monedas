@@ -1,25 +1,12 @@
 
-public class Cambio {
-
-
-    /* TODO
-    *
-    *   variable origen
-    *   variable monedaDestino
-    *   variable monto
-    *   variable result
-    *   formula: request(origen)
-    *           monto * monedaDestino = result
-    *   toString(){return result}
-    *
-    * */
+public class CalcularCambio {
 
     private String monedaOrigen;
     private String monedaDestino;
     private double monto;
 
 
-    public Cambio(String monedaOrigen, String monedaDestino, double monto){
+    public CalcularCambio(String monedaOrigen, String monedaDestino, double monto){
         this.monedaOrigen = monedaOrigen;
         this.monedaDestino = monedaDestino;
         this.monto = monto;
