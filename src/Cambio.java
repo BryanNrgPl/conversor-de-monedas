@@ -12,16 +12,11 @@ public class Cambio {
     *           monto * monedaDestino = result
     *   toString(){return result}
     *
-    *
-    *
-    *
-    *
-    *
     * */
 
-    String monedaOrigen;
-    String monedaDestino;
-    double monto;
+    private String monedaOrigen;
+    private String monedaDestino;
+    private double monto;
 
 
     public Cambio(String monedaOrigen, String monedaDestino, double monto){
@@ -30,6 +25,15 @@ public class Cambio {
         this.monto = monto;
     }
 
+    public String getMonedaOrigen() {
+        return monedaOrigen;
+    }
 
+    public String getMonedaDestino() {
+        return monedaDestino;
+    }
 
+    public double getMonto() {
+        return monto;
+    }
 }
