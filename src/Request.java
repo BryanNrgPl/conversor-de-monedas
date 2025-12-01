@@ -26,8 +26,5 @@ public class Request {
             System.out.println("Ocurrio un error: " + e.getMessage());
             return null;
         }
-
-
-
     }
 }
