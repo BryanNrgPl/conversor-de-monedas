@@ -18,12 +18,15 @@ public class CalcularCambio {
 
     public void start(){
 
-        System.out.println("Origen: ");
+        System.out.print("Origen: ");
         monedaOrigen = scanner.nextLine().trim().toUpperCase();
 
-        //Solicitar tasa de cambios
+        if(monedaOrigen.isEmpty()){
+            System.out.println("El campo no debe estar vacio");
+            return;
+        }
 
-        //TODO handle API error not returning json at blank input
+        //Solicitar tasa de cambios
 
         ExchangeRates tasaOrigen = request.solicitar(monedaOrigen);
 
@@ -32,7 +35,7 @@ public class CalcularCambio {
             return;
         }
 
-        System.out.println("Destino: ");
+        System.out.print("Destino: ");
         monedaDestino = scanner.nextLine().trim().toUpperCase();
 
         Double tasaDestino = tasaOrigen.conversion_rates.get(monedaDestino);
@@ -52,7 +55,7 @@ public class CalcularCambio {
     private double verificarMonto(){
 
         while (true){
-            System.out.println("Monto: ");
+            System.out.print("Monto: ");
 
             try{
                 Double monto = Double.parseDouble(scanner.nextLine());
